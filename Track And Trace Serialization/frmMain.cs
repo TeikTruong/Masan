@@ -68,6 +68,7 @@ namespace TrackAndTraceSerialization
         {
             InitializeComponent();
             RunningLoader.CreateDefault();
+            ConfigLoader.CreateDefault();
             InitializeTabs();
             _syncContext = SynchronizationContext.Current;
             _watcher.ValueChanged += (s, e) => UpdateUIs();

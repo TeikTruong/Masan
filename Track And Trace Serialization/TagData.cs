@@ -657,9 +657,31 @@ namespace TrackAndTraceSerialization
             return bitArray;
         }
     }
+    internal static class AppPaths
+    {
+        public static readonly string Data = Directory.CreateDirectory(Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
+            "TrackAndTraceSerialization")).FullName;
+    }
     public static class ConfigLoader
     {
-        private static readonly string ConfigPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "SystemSetting.json");
+        private static readonly string ConfigPath = Path.Combine(AppPaths.Data, "SystemSetting.json");
+        public static void CreateDefault()
+        {
+            if (File.Exists(ConfigPath)) return;   // không ghi đè cấu hình đã có
+
+            Save(new Config
+            {
+                ConnectionString = @"Data Source=(local)\SQLEXPRESS;Initial Catalog=TEN_DATABASE;Integrated Security=True",
+                SyncPushPath = "",
+                IP_PLC = "192.168.0.10",
+                Port_PLC = 502,
+                IP_Camera = "192.168.0.5",
+                Port_Camera = 23,
+                PlantCode = "",
+                LineCode = ""
+            });
+        }
         public static Config Load()
         {
             try
@@ -701,7 +723,7 @@ namespace TrackAndTraceSerialization
     }
     public static class RunningLoader
     {
-        private static readonly string ConfigPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "RunningInfor.json");
+        private static readonly string ConfigPath = Path.Combine(AppPaths.Data, "RunningInfor.json");
         public static RunningInfor Load()
         {
             try

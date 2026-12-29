@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -51,5 +52,10 @@ namespace WPF_VisionControl.Models
 
 
     }
-   
+    internal static class AppPaths
+    {
+        public static readonly string Data = Directory.CreateDirectory(Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
+            "TrackAndTraceSerialization")).FullName;
+    }
 }
