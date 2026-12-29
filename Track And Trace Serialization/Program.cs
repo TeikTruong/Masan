@@ -16,6 +16,7 @@ namespace TrackAndTraceSerialization
         [STAThread]
         static void Main()
         {
+            VelopackApp.Build().Run();
             bool createdNew;
             using (Mutex mutex = new Mutex(true, "TrackAndTraceSerializationApp", out createdNew))
             {
