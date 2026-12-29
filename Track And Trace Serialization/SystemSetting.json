@@ -1,0 +1,11 @@
+{
+    "ConnectionString": "Data Source=(local)\\SQLEXPRESS;Initial Catalog=Cholimex;Integrated Security=True",
+    "SyncPushPath": "C:\\QuetQR\\sync_push\\P3_push.bat",
+    "IP_PLC": "192.168.1.10",
+    "Port_PLC": 4000,
+    "IP_Camera": "192.168.1.11",
+    "Port_Camera": 23,
+    "PlantCode": "CFM",
+    "LineCode": "L01"
+    
+}
