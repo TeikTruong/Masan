@@ -14,13 +14,11 @@ using System.Xml;
 using Cognex.DataMan.SDK;
 using Cognex.DataMan.SDK.Utils;
 using Communication.Plc;
-using FontAwesome.Sharp;
 using Guna.UI2.WinForms;
-using Microsoft.Reporting.WinForms;
 using Newtonsoft.Json;
 using Velopack;
 using Velopack.Sources;
-using WebSocketSharp;
+
 using Pen = System.Drawing.Pen;
 
 namespace TrackAndTraceSerialization
@@ -67,6 +65,7 @@ namespace TrackAndTraceSerialization
         public frmMain()
         {
             InitializeComponent();
+            var verssion = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version.ToString(4);
             RunningLoader.CreateDefault();
             ConfigLoader.CreateDefault();
             InitializeTabs();
@@ -76,6 +75,7 @@ namespace TrackAndTraceSerialization
             infor = RunningLoader.Load();
             _watchersw.ValueChanged += (s, e) => UpdateProcessTime();
             _watcherSensor.ValueChanged += (s, e) => UpdateSensorChecks();
+            lblStatus.Text = "Version: " + verssion;
         }
         #region Check Update
         private async void btnCheck_Click(object sender, EventArgs e)
@@ -1406,48 +1406,48 @@ namespace TrackAndTraceSerialization
         }
         private void btnDownload_Click(object sender, EventArgs e)
         {
-            if (dgvMasterData.Rows.Count == 0)
-            {
-                MessageBox.Show("No data to export.", "Export", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-            DataTable mdtable = CreateDataTableFromDataGridView(dgvMasterData);
-            LocalReport report = new LocalReport();
-            try
-            {
-                string Path = AppDomain.CurrentDomain.BaseDirectory + @"CLF_MasterData.rdlc";
-                report.ReportPath = Path;
-                ReportParameter[] p =
-                {
-                    new ReportParameter("pUsername", userinfor.Fullname)
-                };
-                report.SetParameters(p);
-                ReportDataSource rds = new ReportDataSource("DataSet1", mdtable);
-                report.DataSources.Clear();
-                report.DataSources.Add(rds);
-                // Hiển thị cửa sổ lưu
-                SaveFileDialog saveFileDialog = new SaveFileDialog();
-                saveFileDialog.Filter = "PDF files (*.pdf)|*.pdf";
-                saveFileDialog.Title = "Save PDF File";
-                saveFileDialog.FileName = $"Master Data {DateTime.Now.ToString("yyyy-MM-dd HH-mm-ss")}.pdf";
-                if (saveFileDialog.ShowDialog() == DialogResult.OK)
-                {
-                    // Xuất báo cáo ra file PDF
-                    Warning[] warnings;
-                    string[] streamIds;
-                    string mimeType, encoding, extension;
+            //if (dgvMasterData.Rows.Count == 0)
+            //{
+            //    MessageBox.Show("No data to export.", "Export", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            //    return;
+            //}
+            //DataTable mdtable = CreateDataTableFromDataGridView(dgvMasterData);
+            //LocalReport report = new LocalReport();
+            //try
+            //{
+            //    string Path = AppDomain.CurrentDomain.BaseDirectory + @"CLF_MasterData.rdlc";
+            //    report.ReportPath = Path;
+            //    ReportParameter[] p =
+            //    {
+            //        new ReportParameter("pUsername", userinfor.Fullname)
+            //    };
+            //    report.SetParameters(p);
+            //    ReportDataSource rds = new ReportDataSource("DataSet1", mdtable);
+            //    report.DataSources.Clear();
+            //    report.DataSources.Add(rds);
+            //    // Hiển thị cửa sổ lưu
+            //    SaveFileDialog saveFileDialog = new SaveFileDialog();
+            //    saveFileDialog.Filter = "PDF files (*.pdf)|*.pdf";
+            //    saveFileDialog.Title = "Save PDF File";
+            //    saveFileDialog.FileName = $"Master Data {DateTime.Now.ToString("yyyy-MM-dd HH-mm-ss")}.pdf";
+            //    if (saveFileDialog.ShowDialog() == DialogResult.OK)
+            //    {
+            //        // Xuất báo cáo ra file PDF
+            //        Warning[] warnings;
+            //        string[] streamIds;
+            //        string mimeType, encoding, extension;
 
-                    byte[] pdfContent = report.Render("PDF", null, out mimeType, out encoding, out extension, out streamIds, out warnings);
+            //        byte[] pdfContent = report.Render("PDF", null, out mimeType, out encoding, out extension, out streamIds, out warnings);
 
-                    // Lưu vào file PDF
-                    File.WriteAllBytes(saveFileDialog.FileName, pdfContent);
-                    MessageBox.Show("Report exported successfully.", "Export", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message);
-            }
+            //        // Lưu vào file PDF
+            //        File.WriteAllBytes(saveFileDialog.FileName, pdfContent);
+            //        MessageBox.Show("Report exported successfully.", "Export", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            //    }
+            //}
+            //catch (Exception ex)
+            //{
+            //    MessageBox.Show(ex.Message);
+            //}
         }
         private DataTable CreateDataTableFromDataGridView(Guna2DataGridView dataGridView)
         {

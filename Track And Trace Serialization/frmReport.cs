@@ -12,6 +12,7 @@ using System.Threading.Tasks;
 using System.Windows.Documents;
 using System.Windows.Forms;
 using Guna.UI2.WinForms;
+using Microsoft.Reporting.WebForms;
 using Microsoft.Reporting.WinForms;
 using OfficeOpenXml;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
